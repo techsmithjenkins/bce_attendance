@@ -1,0 +1,369 @@
+/* GCTU-Inspired Admin Theme */
+:root {
+    --primary-blue: #004a99;
+    --accent-gold: #ffc425;
+    --light-gray-bg: #f4f7f6;
+    --white-card: #ffffff;
+    --dark-text: #333333;
+    --border-color: #dddddd;
+    --success-green: #28a745;
+    --danger-red: #d9534f;
+    --medium-gray: #6c757d;
+}
+
+/* --- Global Styles --- */
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+    background-color: var(--light-gray-bg); 
+    margin: 0;
+    color: var(--dark-text);
+}
+.container { 
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* --- Login Form Styles --- */
+.login-container {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+.login-container form {
+    background: var(--white-card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    width: 350px;
+    box-sizing: border-box;
+}
+/* ... (rest of login styles are the same) ... */
+.login-container h2 { text-align: center; margin-top: 0; color: var(--primary-blue); }
+.login-container label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.login-container input { width: 100%; padding: 0.75rem; font-size: 1rem; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; margin-bottom: 1rem; }
+.login-container button { width: 100%; padding: 0.75rem; font-weight: 600; }
+.error-msg { color: #D8000C; background-color: #FFD2D2; border: 1px solid #D8000C; border-radius: 6px; padding: 0.75rem; text-align: center; font-weight: 600; margin-bottom: 1rem; }
+.success-msg { color: #4F8A10; background-color: #DFF2BF; border: 1px solid #4F8A10; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+.message { padding: 1rem; border-radius: 6px; font-weight: 600; margin-bottom: 1rem; }
+
+
+/* --- Dashboard Header --- */
+.header-bar {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.header-bar h1 {
+    font-size: 1.5rem;
+    margin: 0.75rem 0;
+}
+/* This is the desktop navigation */
+.admin-nav {
+    display: flex;
+    gap: 1rem;
+}
+.admin-nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+.admin-nav a.active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.admin-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.admin-nav .logout-btn {
+    background: var(--accent-gold);
+    color: var(--dark-text);
+}
+.admin-nav .logout-btn:hover {
+    background: #ffdb70;
+}
+
+/* NEW: Mobile Hamburger Button */
+.mobile-menu-button {
+    display: none; /* Hidden on desktop */
+    font-size: 1.8rem;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- Dashboard Card Styles --- */
+.card {
+    background: var(--white-card); 
+    border-radius: 12px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem; 
+    margin-top: 1.5rem;
+}
+.card h2 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    color: var(--primary-blue);
+}
+.danger-zone {
+    border-color: var(--danger-red);
+    background: #fff8f8;
+}
+.danger-zone h3 {
+    color: var(--danger-red);
+    border-bottom-color: var(--danger-red);
+}
+
+
+/* --- QR Code/Link Card --- */
+#qrCanvas {
+    width: 250px !important;
+    height: 250px !important;
+    display: block;
+    margin: 1rem auto;
+    max-width: 100%;
+}
+#linkText {
+    text-align: center;
+    font-weight: 600;
+    font-family: monospace;
+    font-size: 1.1rem;
+    background: var(--light-gray-bg);
+    padding: 0.5rem;
+    border-radius: 4px;
+    word-wrap: break-word;
+}
+
+/* --- General Form Elements --- */
+.styled-select, 
+button, 
+.btn-link,
+input[type="text"],
+input[type="file"],
+input[type="password"] {
+    font-size: 1rem;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+    box-sizing: border-box;
+}
+input[type="file"] {
+    padding: 0.5rem;
+}
+button, .btn-link {
+    background-color: var(--primary-blue); 
+    color: white; 
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+button:hover, .btn-link:hover {
+    background-color: #003366;
+}
+.btn-disabled,
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+.btn-disabled:hover,
+button:disabled:hover {
+    background-color: #ccc;
+}
+button.btn-danger {
+    background-color: var(--danger-red);
+}
+button.btn-danger:hover {
+    background-color: #c9302c;
+}
+button.btn-danger-small {
+    background-color: var(--danger-red);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+    width: auto;
+    margin-bottom: 0;
+}
+button.btn-danger-small:hover {
+    background-color: #c9302c;
+}
+.btn-link {
+    display: inline-block;
+    text-decoration: none;
+    margin-right: 1rem;
+}
+
+/* --- Table Styles --- */
+.table-container,
+#resultsTableContainer {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+th {
+    background-color: var(--light-gray-bg);
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+tr:last-child td {
+    border-bottom: none;
+}
+tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+/* --- Course Toggle Styles --- */
+.course-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+}
+.course-toggle:last-child {
+    border-bottom: none;
+}
+.course-toggle span {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-right: 1rem;
+}
+.toggle-btn {
+    width: 100px;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: var(--medium-gray);
+    color: white;
+    border: none;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+.toggle-btn.active {
+    background-color: var(--success-green);
+}
+
+/* --- Status Badge for Tables --- */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: white;
+    background-color: var(--medium-gray);
+}
+.status-badge.active {
+    background-color: var(--success-green);
+}
+
+.small-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 1rem;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* =================================================================== */
+/* --- UPDATED: MOBILE RESPONSIVE STYLES --- */
+/* =================================================================== */
+
+/* Applies to all screens 768px wide or smaller */
+@media (max-width: 768px) {
+
+    /* --- Header & Nav --- */
+    .header-bar {
+        padding: 0.5rem 1rem;
+        flex-wrap: wrap; /* Allows nav to wrap below title */
+    }
+    .header-bar h1 {
+        font-size: 1.25rem; /* Make title smaller */
+    }
+
+    /* Show the hamburger button */
+    .mobile-menu-button {
+        display: block;
+    }
+
+    /* Hide the desktop nav */
+    .admin-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%; /* Make it full-width */
+        gap: 0.5rem;
+        margin-top: 0.5rem; /* Add space below header */
+    }
+
+    /* This class is toggled by JS to show the menu */
+    .admin-nav.is-open {
+        display: flex;
+    }
+
+    .admin-nav a {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        padding: 0.75rem;
+        background-color: rgba(0,0,0,0.1); /* Give links a background */
+    }
+    .admin-nav .logout-btn {
+        background-color: var(--accent-gold);
+    }
+
+    /* --- Other Mobile Styles --- */
+    .container {
+        padding: 0.5rem;
+    }
+    .login-container form {
+        width: 90%;
+        padding: 1.5rem;
+    }
+    .card {
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+    th, td {
+        padding: 8px;
+    }
+    .course-toggle {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .toggle-btn {
+        width: 100%;
+    }
+}
